@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misha Cleer | Personal Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7fa;
+            color: #59434c;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            width: 100%;
+            padding: 18px 10%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(180, 90, 125, 0.08);
+            border-bottom: 1px solid #f4d6e0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #9b4969;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #e18aaa;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #725361;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d56d91;
+        }
+
+        /* HOME */
+        .home {
+            min-height: 430px;
+            padding: 70px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #f5cbd9, #fff7fa);
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .welcome {
+            color: #c35f83;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .home-content h1 {
+            font-size: 38px;
+            color: #713b50;
+            margin-bottom: 10px;
+        }
+
+        .home-content h1 span {
+            color: #c35f83;
+        }
+
+        .home-content h3 {
+            color: #c35f83;
+            margin-bottom: 18px;
+        }
+
+        .home-content p {
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            color: #755765;
+        }
+
+        .profile-container {
+            padding: 12px;
+            background: white;
+            border: 5px solid #e9a6bd;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(180, 90, 125, 0.15);
+        }
+
+        .profile-image {
+            width: 210px;
+            height: 210px;
+            display: block;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #d56d91;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #a94f73;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+        section:not(.home) {
+            padding: 55px 10%;
+            scroll-margin-top: 70px;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #87465f;
+            font-size: 28px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9b7b88;
+            font-size: 13px;
+            margin: 10px 0 30px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .about-card {
+            background: #fff6f9;
+            border: 1px solid #f1d5df;
+            border-radius: 14px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(180, 90, 125, 0.05);
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: #d56d91;
+        }
+
+        .about-card h3 {
+            color: #c35f83;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #806675;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: #fbeaf0;
+            text-align: center;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skills-container span {
+            background: white;
+            color: #a94f73;
+            padding: 10px 22px;
+            border-radius: 25px;
+            border: 1px solid #edc5d4;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(180, 90, 125, 0.06);
+            transition: 0.3s;
+        }
+
+        .skills-container span:hover {
+            background: #d56d91;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        /* PROJECTS */
+        .projects {
+            background: white;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #fff6f9;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #f1d5df;
+            border-bottom: 5px solid #d56d91;
+            box-shadow: 0 6px 15px rgba(180, 90, 125, 0.07);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(180, 90, 125, 0.13);
+        }
+
+        .project-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            font-size: 16px;
+            color: #87465f;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            font-size: 12px;
+            color: #806675;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .project-type {
+            display: inline-block;
+            color: #c35f83;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* EXPERIENCE */
+        .experience {
+            background: #f5cbd9;
+        }
+
+        .timeline {
+            max-width: 650px;
+            margin: auto;
+            border-left: 3px solid #dc91ad;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -39px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: #d56d91;
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(180, 90, 125, 0.07);
+        }
+
+        .timeline-content h3 {
+            color: #87465f;
+            font-size: 16px;
+        }
+
+        .timeline-content h4 {
+            color: #d56d91;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .timeline-content p {
+            font-size: 12px;
+            color: #806675;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #fff7fa;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .contact-info,
+        .contact-message {
+            padding: 20px;
+        }
+
+        .contact-container h3 {
+            color: #87465f;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            font-size: 13px;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-info a {
+            color: #c35f83;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-message form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-message input,
+        .contact-message textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e9c5d2;
+            border-radius: 9px;
+            background: white;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .contact-message input:focus,
+        .contact-message textarea:focus {
+            border-color: #d56d91;
+        }
+
+        .contact-message textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #713b50;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 850px) {
+            .about-container,
+            .projects-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .home {
+                padding: 60px 7%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .home-content h1 {
+                font-size: 29px;
+            }
+
+            .about-container,
+            .projects-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section:not(.home) {
+                padding: 45px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="logo">Misha<span>.</span></a>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="home-content">
+        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+        <h1>Hi there, I'm <span>Misha Cleer</span></h1>
+        <h3>BS Information Technology Student</h3>
+
+        <p>
+            Hello! I'm a student who loves learning. I'm quiet but
+            I always do my best. My goal is to finish my studies,
+            make my family proud, and build a bright future.
+        </p>
+
+        <a href="#projects" class="btn">Discover My Projects</a>
+    </div>
+
+    <div class="profile-container">
+        <img src="123.jpg" alt="My Profile" class="profile-image">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Me</h2>
+    <p class="section-subtitle">Get to know me better</p>
+
+    <div class="about-container">
+        <div class="about-card">
+            <h3>👤 Who I Am</h3>
+            <p>
+                My name is Misha Cleer A. Sayam. I am 20 years old
+                and currently a second-year BS Information Technology
+                student at Central Philippines State University.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>💡 What I Love</h3>
+            <p>
+                I enjoy programming, solving Rubik's Cubes,
+                designing creative projects, and learning
+                new technologies.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>🎯 My Goals</h3>
+            <p>
+                I want to improve my programming skills,
+                complete my education, and become a successful
+                IT professional in the future.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+    <h2>My Skills</h2>
+    <p class="section-subtitle">
+        Technologies and tools I am learning and developing.
+    </p>
+
+    <div class="skills-container">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>PHP</span>
+        <span>MySQL</span>
+        <span>Node.js</span>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+    <h2>My Projects</h2>
+    <p class="section-subtitle">Some of my school projects</p>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+            <div class="project-icon">🏨</div>
+            <h3>Hotel Management System</h3>
+            <p>
+                A system designed to manage hotel information,
+                room reservations, customer records, and
+                booking transactions.
+            </p>
+            <span class="project-type">PHP • MySQL • HTML • CSS</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">📋</div>
+            <h3>Attendance Management System</h3>
+            <p>
+                A student attendance system that helps organize
+                student records and monitor attendance information.
+            </p>
+            <span class="project-type">PHP • MySQL • Bootstrap</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">💻</div>
+            <h3>Personal Portfolio</h3>
+            <p>
+                A personal website showcasing my background,
+                skills, school projects, and contact information.
+            </p>
+            <span class="project-type">HTML • CSS</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+    <h2>Education & Experience</h2>
+    <p class="section-subtitle">My learning journey</p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <h3>BS Information Technology</h3>
+                <h4>Central Philippines State University</h4>
+                <p>Second Year College</p>
+                <p>
+                    Developing knowledge in programming,
+                    databases, web development, and information
+                    technology.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <h3>Web Development Projects</h3>
+                <h4>Academic Projects</h4>
+                <p>
+                    Practicing website development through
+                    HTML, CSS, PHP, MySQL, and other technologies.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Let's Connect Together</h2>
+    <p class="section-subtitle">
+        Have a question or want to connect? Reach me through these links.
+    </p>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+
+            <p>
+                📧 Email:
+                <a href="mailto:mishacleer@gmail.com">
+                    mishacleer@gmail.com
+                </a>
+            </p>
+
+            <p>
+                💻 GitHub:
+                <a href="https://github.com/mishacleer"
+                   target="_blank" rel="noopener noreferrer">
+                    Visit my GitHub
+                </a>
+            </p>
+
+            <p>
+                🌐 Facebook:
+                <a href="https://www.facebook.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    Visit my Facebook
+                </a>
+            </p>
+
+            <p>📍 Location: Kabankalan City</p>
+        </div>
+
+        <div class="contact-message">
+            <h3>Send Me a Message</h3>
+
+            <form action="mailto:mishacleer@gmail.com"
+                  method="post" enctype="text/plain">
+
+                <input type="text" name="name"
+                       placeholder="Your Name" required>
+
+                <input type="email" name="email"
+                       placeholder="Your Email" required>
+
+                <textarea name="message"
+                          placeholder="Your Message"
+                          required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Misha Cleer A. Sayam | Personal Portfolio</p>
+    <p>Designed with passion and creativity.</p>
+</footer>
+
+</body>
+</html>
